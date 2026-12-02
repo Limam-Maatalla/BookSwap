@@ -24,17 +24,17 @@ const Footer = () => {
     },
     {
       name: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/limam-maatalla-100262321?utm_source=share&utm_campaign=share_via&utm_content=profil&utm_medium=android_app',
+      href: 'https://www.linkedin.com',
       icon: <LinkedInIcon className="h-4 w-4" />,
     },
     {
       name: 'X',
-      href: 'https://x.com/LimamMaatalla',
+      href: 'https://x.com',
       icon: <XSocialIcon className="h-4 w-4" />,
     },
     {
       name: 'Email',
-      href: 'limammaatalla526@gmail.com',
+      href: 'mailto:support@bookswap.local',
       icon: <MailIcon className="h-4 w-4" />,
     },
   ];

@@ -15,13 +15,21 @@ const { setSocketInstance } = require('./utils/socketEmitter');
 const app = express();
 const httpServer = http.createServer(app);
 
+const normalizeOrigin = (value) => value.trim().replace(/\/+$/, '');
+
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
   .split(',')
-  .map((origin) => origin.trim());
+  .map(normalizeOrigin)
+  .filter(Boolean);
 
 const io = new Server(httpServer, {
   cors: {
-    origin: allowedOrigins,
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(normalizeOrigin(origin))) {
+        return callback(null, true);
+      }
+      return callback(new Error('غير مسموح بالاتصال من هذا المصدر (CORS)'));
+    },
     credentials: true,
     methods: ['GET', 'POST'],
   },
